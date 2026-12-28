@@ -37,6 +37,7 @@ Resources:
                   - ec2:RunInstances             # Launch ephemeral EC2 instances for your runners
                   - ec2:DescribeInstances        # List runner EC2 instances and check whether they are running
                   - ec2:DescribeSpotPriceHistory # Automatically select cheapest availability zone for spot instances and calculate savings
+                  - ec2:DescribeSpotInstanceRequests # Check whether AWS is reclaiming a runner's spot instance
                   - ec2:DescribeImages           # Find the copies of the Sprinters runner images in your account
                 Resource:
                   - "*"
