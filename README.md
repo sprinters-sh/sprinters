@@ -26,7 +26,7 @@ runs-on: sprinters:aws:ubuntu-latest
 &middot; <a href="https://sprinters.sh/docs/security">Security</a>
 
 ---
-© 2025 InfrastructureX GmbH
+© 2026 InfrastructureX GmbH
 
 <a href="https://sprinters.sh/terms">Terms of Service</a>
 &middot; <a href="https://sprinters.sh/privacy">Privacy Policy</a>
