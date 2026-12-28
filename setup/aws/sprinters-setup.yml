@@ -34,17 +34,17 @@ Resources:
               - Sid: Regular
                 Effect: Allow
                 Action:
-                  - ec2:RunInstances             # Launch ephemeral EC2 instances for your runners
-                  - ec2:DescribeInstances        # List runner EC2 instances and check whether they are running
-                  - ec2:DescribeSpotPriceHistory # Automatically select cheapest availability zone for spot instances and calculate savings
+                  - ec2:RunInstances                 # Launch ephemeral EC2 instances for your runners
+                  - ec2:DescribeInstances            # List runner EC2 instances and check whether they are running
+                  - ec2:DescribeSpotPriceHistory     # Automatically select cheapest availability zone for spot instances and calculate savings
                   - ec2:DescribeSpotInstanceRequests # Check whether AWS is reclaiming a runner's spot instance
-                  - ec2:DescribeImages           # Find the copies of the Sprinters runner images in your account
+                  - ec2:DescribeImages               # Find the copies of the Sprinters runner images in your account
                 Resource:
                   - "*"
               - Sid: RestrictPassRoleToEc2
                 Effect: Allow
                 Action:
-                  - iam:PassRole                 # Enable runner EC2 instances to use IAM instance profiles
+                  - iam:PassRole                     # Enable runner EC2 instances to use IAM instance profiles
                 Resource:
                   - "*"
                 Condition:
@@ -53,14 +53,14 @@ Resources:
               - Sid: CopyImage
                 Effect: Allow
                 Action:
-                  - ec2:CopyImage                # Copy the Sprinters runner images into the regions of your runners
+                  - ec2:CopyImage                    # Copy the Sprinters runner images into the regions of your runners
                 Resource:
                   - "arn:aws:ec2:*::image/*"
                   - "arn:aws:ec2:*::snapshot/*"
               - Sid: RestrictCreateTagsToRunInstancesAndCopyImage
                 Effect: Allow
                 Action:
-                  - ec2:CreateTags               # Let EC2 tag instances and their volumes on launch as runners, and image copies and their snapshots as Sprinters images
+                  - ec2:CreateTags                   # Let EC2 tag instances and their volumes on launch as runners, and image copies and their snapshots as Sprinters images
                 Resource:
                   - "*"
                 Condition:
@@ -71,11 +71,11 @@ Resources:
               - Sid: RestrictToSprintersResources
                 Effect: Allow
                 Action:
-                  - ec2:CreateTags               # Tag runners with the job they currently process
-                  - ec2:ModifyVolume             # Optimize boot speed of runner EC2 instances
-                  - ec2:TerminateInstances       # Clean up runner EC2 instances in case they fail to gracefully shut down
-                  - ec2:DeregisterImage          # Clean up image copies once they are outdated or unused
-                  - ec2:DeleteSnapshot           # Clean up the snapshots of those image copies
+                  - ec2:CreateTags                   # Tag runners with the job they currently process
+                  - ec2:ModifyVolume                 # Optimize boot speed of runner EC2 instances
+                  - ec2:TerminateInstances           # Clean up runner EC2 instances in case they fail to gracefully shut down
+                  - ec2:DeregisterImage              # Clean up image copies once they are outdated or unused
+                  - ec2:DeleteSnapshot               # Clean up the snapshots of those image copies
                 Resource:
                   - "*"
                 Condition:
