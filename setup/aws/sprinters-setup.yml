@@ -41,6 +41,12 @@ Resources:
                   - ec2:DescribeImages               # Find the copies of the Sprinters runner images in your account
                 Resource:
                   - "*"
+              - Sid: ReadEc2Quotas
+                Effect: Allow
+                Action:
+                  - servicequotas:GetServiceQuota    # Diagnose EC2 instance launch failures due to quota limits
+                Resource:
+                  - "arn:aws:servicequotas:*:*:ec2/*"
               - Sid: RestrictPassRoleToEc2
                 Effect: Allow
                 Action:
