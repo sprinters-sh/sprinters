@@ -87,6 +87,24 @@ Resources:
                 Condition:
                   StringEquals:
                     "aws:ResourceTag/sprinters:sprinters": "true"
+              # Only used by jobs with cache=s3 in their label. AWS reserves bucket names like these for your account
+              - Sid: CreateSprintersBuckets
+                Effect: Allow
+                Action:
+                  - s3:CreateBucket                  # Create one bucket for the data of your jobs in each region that needs it
+                  - s3:PutLifecycleConfiguration     # Let S3 delete caches that are no longer used
+                Resource:
+                  - !Sub "arn:aws:s3:::sprinters-${AWS::AccountId}-*-an"
+              - Sid: UseSprintersBuckets
+                Effect: Allow
+                Action:
+                  - s3:GetObject                     # Read the data of your jobs, like their caches
+                  - s3:PutObject                     # Save the data of your jobs
+                  - s3:AbortMultipartUpload          # Clean up failed uploads
+                  - s3:ListBucket                    # Find the data of your jobs
+                Resource:
+                  - !Sub "arn:aws:s3:::sprinters-${AWS::AccountId}-*-an"
+                  - !Sub "arn:aws:s3:::sprinters-${AWS::AccountId}-*-an/*"
 
 Outputs:
   AccountId:
